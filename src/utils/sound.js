@@ -43,7 +43,7 @@ export const soundFx = {
   startBgm(enabled) {
     if (typeof Audio === 'undefined') return Promise.resolve(false);
     if (!bgmAudio) {
-      bgmAudio = new Audio('/audio/bgm.mp3');
+      bgmAudio = new Audio(`${import.meta.env.BASE_URL}audio/bgm.mp3`);
       bgmAudio.loop = true;
       bgmAudio.volume = 0.35;
     }
@@ -65,7 +65,7 @@ export const soundFx = {
     if (!enabled || typeof Audio === 'undefined') return;
     try {
       if (!greetAudio) {
-        greetAudio = new Audio('/audio/pet-greet.mp3');
+        greetAudio = new Audio(`${import.meta.env.BASE_URL}audio/pet-greet.mp3`);
       }
       greetAudio.currentTime = 0;
       greetAudio.play().catch(() => {
